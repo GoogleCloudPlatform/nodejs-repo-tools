@@ -11,6 +11,9 @@
     "check": "yarn check --strict-semver --integrity",
     "test": "yarn run lint && yarn run check"
   },
+  "bin": {
+    "samples": "./bin/samples"
+  },
   "main": "src/index.js",
   "author": "Google Inc.",
   "license": "Apache-2.0",
@@ -39,11 +42,16 @@
   },
   "dependencies": {
     "colors": "1.1.2",
+    "fs-extra": "0.30.0",
     "got": "6.7.1",
+    "async": "2.0.1",
+    "handlebars": "4.0.5",
     "proxyquire": "1.7.11",
-    "supertest": "3.0.0"
+    "string": "3.3.1",
+    "supertest": "3.0.0",
+    "yargs": "5.0.0"
   },
   "devDependencies": {
-    "semistandard": "^10.0.0"
+    "semistandard": "10.0.0"
   }
 }
