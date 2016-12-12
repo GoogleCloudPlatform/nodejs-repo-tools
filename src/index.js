@@ -74,9 +74,7 @@ function getUrl (config) {
 exports.deleteVersion = function (version, cwd, done) {
   exec(`gcloud app versions delete ${version} --project ${projectId} -q`, {
     cwd: cwd
-  }, function () {
-    done();
-  });
+  }, done);
 };
 
 exports.getRequest = function (config) {
