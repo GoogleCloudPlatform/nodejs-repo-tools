@@ -16,9 +16,9 @@
 var fs = require('fs');
 var path = require('path');
 var request = require('request');
-var child_process = require('child_process')
-var spawn = child_process.spawn;
-var exec = child_process.exec;
+var childProcess = require('child_process');
+var spawn = childProcess.spawn;
+var exec = childProcess.exec;
 var supertest = require('supertest');
 var proxyquire = require('proxyquire').noPreserveCache();
 
@@ -71,11 +71,12 @@ function getUrl (config) {
 }
 
 // Delete an App Engine version
-exports.deleteVersion = function (config, done) {
-  var proc = exec(`gcloud app versions delete ${config.test} --project ${projectId} -q`, {
-    cwd: config.cwd
+exports.deleteVersion = function (version, cwd, done) {
+  exec(`gcloud app versions delete ${version} --project ${projectId} -q`, {
+    cwd: cwd
+  }, function () {
+    done();
   });
-  proc.on('exit', done);
 };
 
 exports.getRequest = function (config) {
