@@ -1,57 +1,56 @@
-// Copyright 2016, Google, Inc.
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//    http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+/**
+ * Copyright 2017, Google, Inc.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *    http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
-'use strict';
+require('colors');
 
-var chalk = require('chalk');
-var fs = require('fs-extra');
-var handlebars = require('handlebars');
-var parse = require('./parse');
-var path = require('path');
-var string = require('string');
-var utils = require('../api/utils');
+const fs = require('fs-extra');
+const handlebars = require('handlebars');
+const parse = require('./parse');
+const path = require('path');
+const string = require('string');
+const utils = require('../api/utils');
 
-handlebars.registerHelper('slugify', function (str) {
-  return string(str).slugify().s;
-});
+handlebars.registerHelper('slugify', (str) => string(str).slugify().s);
 
-handlebars.registerHelper('trim', function (str) {
-  return string(str).trim().s;
-});
+handlebars.registerHelper('trim', (str) => string(str).trim().s);
 
-var tpl = path.join(__dirname, '../templates/readme.tpl');
+const tpl = path.join(__dirname, '../templates/readme.tpl');
 
-module.exports = function generate (options) {
-  var dir = path.parse(options.filename).dir;
+module.exports = (opts) => {
+  const dir = path.parse(opts.filename).dir;
 
-  parse(options.filename, function (err, json) {
+  parse(opts.filename, (err, json) => {
     if (err) {
-      return console.log(chalk.red(err.message));
+      console.log(err.message.red);
+      return;
     }
 
-    Object.keys(utils.products[json.id]).forEach(function (field) {
+    Object.keys(utils.products[json.id]).forEach((field) => {
       json[field] = utils.products[json.id][field];
     });
 
-    var template = handlebars.compile(fs.readFileSync(tpl, 'utf-8'));
-    var readmePath = path.join(dir, 'README.md');
+    const template = handlebars.compile(fs.readFileSync(tpl, 'utf-8'));
+    const readmePath = path.join(dir, 'README.md');
 
-    fs.writeFile(readmePath, template(json), function (err) {
+    fs.writeFile(readmePath, template(json), (err) => {
       if (err) {
-        return console.log(chalk.red('Failed to generated README.md'));
+        console.log('Failed to generated README.md'.red);
+        return;
       }
 
-      console.log(chalk.green('Generated ' + readmePath));
+      console.log(('Generated ' + readmePath).green);
     });
   });
 };
