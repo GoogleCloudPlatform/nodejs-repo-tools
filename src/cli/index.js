@@ -18,6 +18,15 @@ require('colors');
 require('yargs')
   .demand(1)
   .commandDir('commands')
+  .options({
+    localPath: {
+      alias: 'l',
+      default: process.cwd(),
+      global: true,
+      requiresArg: true,
+      type: 'string'
+    }
+  })
   .wrap(120)
   .recommendCommands()
   .epilogue('For more information, see https://github.com/GoogleCloudPlatform/nodejs-repo-tools')

@@ -15,7 +15,7 @@
 
 require('colors');
 
-const { install } = require('../../../api/test');
+const { install } = require('../../../api/testRunner');
 const path = require('path');
 
 exports.command = 'install';
