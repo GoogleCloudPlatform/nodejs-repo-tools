@@ -17,7 +17,15 @@ require('colors');
 
 const execSync = require('child_process').execSync;
 const fs = require('fs-extra');
+const handlebars = require('handlebars');
 const path = require('path');
+const string = require('string');
+const utils = require('../../api/utils');
+
+handlebars.registerHelper('slugify', (str) => string(str).slugify().s);
+handlebars.registerHelper('trim', (str) => string(str).trim().s);
+
+const tpl = path.join(__dirname, '../templates/readme.tpl');
 
 function fillInMissing (samples) {
   samples.samples || (samples.samples = []);
@@ -40,7 +48,7 @@ function gatherHelpText (filename, samples) {
   });
 }
 
-module.exports = (filename, cb) => {
+function parse (filename, cb) {
   fs.stat(filename, (err) => {
     if (err) {
       cb(new Error(filename + ' does not exist!'));
@@ -57,6 +65,47 @@ module.exports = (filename, cb) => {
       gatherHelpText(filename, samples);
 
       cb(null, samples);
+    });
+  });
+};
+
+exports.command = 'generate';
+exports.description = 'Generate a README.md file in the current directory.';
+
+exports.builder = (yargs) => {
+  yargs
+    .options({
+      filename: {
+        alias: 'f',
+        default: path.join(process.cwd(), 'samples.json'),
+        type: 'string'
+      }
+    });
+};
+
+exports.handler = (opts) => {
+  const dir = path.parse(opts.filename).dir;
+
+  parse(opts.filename, (err, json) => {
+    if (err) {
+      console.log(err.message.red);
+      return;
+    }
+
+    Object.keys(utils.products[json.id]).forEach((field) => {
+      json[field] = utils.products[json.id][field];
+    });
+
+    const template = handlebars.compile(fs.readFileSync(tpl, 'utf-8'));
+    const readmePath = path.join(dir, 'README.md');
+
+    fs.writeFile(readmePath, template(json), (err) => {
+      if (err) {
+        console.log('Failed to generated README.md'.red);
+        return;
+      }
+
+      console.log(('Generated ' + readmePath).green);
     });
   });
 };

@@ -13,8 +13,6 @@
  * limitations under the License.
  */
 
-'use strict';
-
 require('colors');
 
 const childProcess = require('child_process');

@@ -15,15 +15,11 @@
 
 require('colors');
 
-const fs = require('fs-extra');
+exports.command = 'list';
+exports.description = 'List samples.';
 
-module.exports = (opts) => {
-  fs.stat(opts.filename, (err) => {
-    if (err) {
-      console.log((opts.filename + ' does not exist!').red);
-      return;
-    }
+exports.builder = (yargs) => {};
 
-    console.log('Not yet implemented.'.red);
-  });
+exports.handler = (opts) => {
+  console.log('Not yet implemented.'.red);
 };

@@ -17,7 +17,21 @@ require('colors');
 
 const fs = require('fs-extra');
 
-module.exports = (opts) => {
+exports.command = 'init';
+exports.description = 'Create a new samples.json file in the current directory.';
+
+exports.builder = (yargs) => {
+  yargs
+    .options({
+      filename: {
+        alias: 'f',
+        default: path.join(process.cwd(), 'samples.json'),
+        type: 'string'
+      }
+    });
+};
+
+exports.handler = (opts) => {
   fs.stat(opts.filename, function (err) {
     if (!err || err.code !== 'ENOENT') {
       console.log((opts.filename + ' already exists!').red);

@@ -15,6 +15,11 @@
 
 require('colors');
 
-module.exports = (opts) => {
+exports.command = 'deploy';
+exports.description = 'Deploy an app.';
+
+exports.builder = (yargs) => {};
+
+exports.handler = (opts) => {
   console.log('Not yet implemented.'.red);
 };

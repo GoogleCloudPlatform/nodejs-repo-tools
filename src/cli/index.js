@@ -15,38 +15,12 @@
 
 require('colors');
 
-const cli = require('yargs');
-const path = require('path');
-
-const program = module.exports = {
-  generate: require('./generate'),
-  init: require('./init'),
-  list: require('./list'),
-  unify: require('./unify'),
-  validate: require('./validate'),
-  main: function (args) {
-    // Run the command-line program
-    cli.help().strict().parse(args).argv;
-  }
-};
-
-cli
+require('yargs')
   .demand(1)
-  .command('generate', 'Generate a README.md file in the current directory.', {}, program.generate)
-  .command('init', 'Create a new samples.json file in the current directory.', {}, program.init)
-  .command('list', 'List samples.', {}, program.list)
-  .command('unify', 'Recursively add sub-directory dependencies to the top-level package.json file.', {}, program.unify)
-  .command('validate', 'Validate the samples.json file in the current directory.', {}, program.validate)
-  .options({
-    filename: {
-      alias: 'f',
-      type: 'string',
-      default: path.join(process.cwd(), 'samples.json'),
-      global: true
-    }
-  })
-  .example('samples init', 'Create a new samples.json file in the current directory.')
-  .example('samples validate', 'Validate the samples.json file in the current directory.')
-  .wrap(80)
+  .commandDir('commands')
+  .wrap(120)
   .recommendCommands()
-  .epilogue('For more information, see https://github.com/GoogleCloudPlatform/nodejs-repo-tools');
+  .epilogue('For more information, see https://github.com/GoogleCloudPlatform/nodejs-repo-tools')
+  .help()
+  .strict()
+  .argv;
