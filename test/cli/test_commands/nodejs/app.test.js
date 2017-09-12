@@ -69,11 +69,11 @@ test.serial('should do a dry run test', async (t) => {
 });
 
 test.serial('should run test with defaults', async (t) => {
-  const output = await tools.runAsync(`${binPath} test run`, samplePath);
+  const results = await tools.spawnAsyncWithIO(binPath, ['test', 'run'], samplePath);
 
-  t.regex(output, new RegExp(`run: Executing tests in: ${samplePath}`));
-  t.regex(output, new RegExp(`run: Running: ${buildPack.config.test.run.cmd} ${buildPack.config.test.run.args.join(' ')}`));
-  t.regex(output, new RegExp(`run: Test complete.`));
+  t.regex(results.output, new RegExp(`run: Executing tests in: ${samplePath}`));
+  t.regex(results.output, new RegExp(`run: Running: ${buildPack.config.test.run.cmd} ${buildPack.config.test.run.args.join(' ')}`));
+  t.regex(results.output, new RegExp(`run: Test complete.`));
 });
 
 test.serial('should run test with overrides', async (t) => {

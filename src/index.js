@@ -72,6 +72,29 @@ exports.runAsyncWithIO = (cmd, cwd, cb) => {
   });
 };
 
+exports.spawnAsyncWithIO = (cmd, args, cwd, cb) => {
+  return new Promise((resolve) => {
+    let stdout = '';
+    let stderr = '';
+    const child = childProcess.spawn(cmd, args, { cwd: cwd });
+    child.stdout.on('data', (chunk) => {
+      utils.logger.log(chunk.toString());
+      stdout += chunk.toString();
+    });
+    child.stderr.on('data', (chunk) => {
+      utils.logger.error(chunk.toString());
+      stderr += chunk.toString();
+    });
+    child.on('close', () => {
+      resolve({
+        stdout: stdout.trim(),
+        stderr: stderr.trim(),
+        output: stdout.trim() + stderr.trim()
+      });
+    });
+  });
+};
+
 class Try {
   constructor (test) {
     this._maxTries = 10;
