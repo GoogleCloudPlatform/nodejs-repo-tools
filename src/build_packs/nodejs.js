@@ -81,6 +81,10 @@ const nodejsConfig = {
         return require(path.join(buildPack._cwd, 'package.json')).name;
       }
     },
+    nycrc: {
+      description: 'Generate nyc configuration.',
+      filename: '.nycrc'
+    },
     samples_readme: {
       setup: SETUP,
       tests: TESTS
