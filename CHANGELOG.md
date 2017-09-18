@@ -1,3 +1,16 @@
+##### 2.0.0-beta.10 - 18 September 2017
+
+- Fixed type in `lib_readme` template.
+
+##### 2.0.0-beta.9 - 18 September 2017
+
+- Make `lib_readme` quickstart sample region tag configurable.
+- Improve the look of the samples list in `lib_readme`.
+
+##### 2.0.0-beta.8 - 18 September 2017
+
+- Updates to `templates/nodejs/jsdoc.tpl`
+
 ##### 2.0.0-beta.7 - 07 September 2017
 
 - Added 6 new targets to the `generate` command.
