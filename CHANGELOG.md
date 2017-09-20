@@ -1,3 +1,8 @@
+##### 2.0.0-beta.12 - 20 September 2017
+
+- Improved repository URL handling
+- Upgraded dependencies
+
 ##### 2.0.0-beta.11 - 19 September 2017
 
 - Small tweak to the `lib_readme` template.
