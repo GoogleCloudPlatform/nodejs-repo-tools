@@ -105,6 +105,16 @@ module.exports = class NodejsBuildPack extends BuildPack {
     return fs.statSync(path.join(cwd, 'package.json')).isFile();
   }
 
+  expandConfig (opts) {
+    super.expandConfig(opts);
+    try {
+      const pkg = require(path.join(opts.localPath, 'package.json'));
+      opts.repository || (opts.repository = pkg.repository);
+    } catch (err) {
+      // Ignore error
+    }
+  }
+
   getLibInstallCmd (opts) {
     return `npm install --save ${opts.libPkgName}`;
   }
