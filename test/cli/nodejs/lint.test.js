@@ -35,7 +35,7 @@ test.serial('should do a dry run lint', async (t) => {
 
 test.serial('should lint with files', async (t) => {
   try {
-    await tools.runAsyncWithIO(`${binPath} lint ${samplePath}/lint_error.js -b nodejs`, path.join(samplePath, '..'));
+    await tools.runAsyncWithIO(`${binPath} lint -b nodejs -- ${samplePath}/lint_error.js`, path.join(samplePath, '..'));
   } catch (err) {
     t.regex(err.stdout, new RegExp(`lint: Linting files in: ${path.join(samplePath, '..')}`));
     t.regex(err.stdout, new RegExp(`lint: Running: ${buildPack.config.lint.cmd}`));
@@ -55,4 +55,11 @@ test.serial('should lint with defaults', async (t) => {
     return;
   }
   t.fail('Should have entered catch');
+});
+
+test.serial('should lint with overrides', async (t) => {
+  const result = await tools.runAsyncWithIO(`${binPath} lint -b nodejs --cmd echo -- foo`, path.join(samplePath, '..'));
+  t.regex(result.output, new RegExp(`lint: Linting files in: ${path.join(samplePath, '..')}`));
+  t.regex(result.output, new RegExp(`lint: Running: echo foo`));
+  t.regex(result.output, new RegExp(`lint: Looks good!`));
 });

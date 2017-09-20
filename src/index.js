@@ -65,6 +65,7 @@ exports.runAsyncWithIO = (cmd, cwd, cb) => {
         stdout: stdout ? stdout.toString().trim() : null,
         stderr: stderr ? stderr.toString().trim() : null
       };
+      result.output = (result.stdout || '') + (result.stderr || '');
       if (err) {
         reject(result);
         return;
