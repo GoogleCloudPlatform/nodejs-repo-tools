@@ -116,7 +116,8 @@ const nodejsConfig = {
     prettierignore: {
       description: 'Generate .prettierignore',
       filename: '.prettierignore'
-    },    prettierrc: {
+    },
+    prettierrc: {
       description: 'Generate .prettierrc',
       filename: '.prettierrc'
     },
