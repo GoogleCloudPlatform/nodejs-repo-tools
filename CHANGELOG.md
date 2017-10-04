@@ -1,3 +1,24 @@
+##### 2.0.7 - 03 October 2017
+
+###### Bug fixes
+- Fix Firestore docs link
+
+##### 2.0.6 - 03 October 2017
+
+###### Backwards compatible changes
+- #43 - Fix "quickstart" capitalization
+- #45 - Add `.prettierignore`
+- Use official Apache 2.0 license template.
+- Provide a mechanism to suppress the billing instruction.
+- Add Cloud Firestore product information.
+- #46 - Codecov badges should use master branch.
+
+##### 2.0.5 - 02 October 2017
+
+###### Other
+- Tweaked library readme
+- Fix for JSDoc config
+
 ##### 2.0.4 - 22 September 2017
 
 ###### Backwards compatible changes

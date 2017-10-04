@@ -5,7 +5,7 @@
 {{release_quality release_quality}}
 [![CircleCI](https://img.shields.io/circleci/project/github{{repoPath}}.svg?style=flat)](https://circleci.com/gh{{repoPath}})
 [![AppVeyor](https://ci.appveyor.com/api/projects/status/github{{repoPath}}?branch=master&svg=true)](https://ci.appveyor.com/project{{repoPath}})
-[![codecov](https://img.shields.io/codecov/c/github{{repoPath}}/repo-migration.svg?style=flat)](https://codecov.io/gh{{repoPath}})
+[![codecov](https://img.shields.io/codecov/c/github{{repoPath}}/master.svg?style=flat)](https://codecov.io/gh{{repoPath}})
 
 > Node.js idiomatic client for [{{short_name}}][product-docs].
 
@@ -21,7 +21,7 @@ Google APIs Client Libraries, in [Client Libraries Explained][explained].
 
 **Table of contents:**
 
-* [QuickStart](#quickstart)
+* [Quickstart](#quickstart)
   * [Before you begin](#before-you-begin)
   * [Installing the client library](#installing-the-client-library)
   * [Using the client library](#using-the-client-library)
@@ -40,10 +40,12 @@ Google APIs Client Libraries, in [Client Libraries Explained][explained].
 
     [Go to the projects page][projects]
 
+{{#unless suppress_billing}}
 1.  Enable billing for your project.
 
     [Enable billing][billing]
 
+{{/unless}}
 {{#if api_id}}
 1.  Enable the {{name}} API.
 
@@ -54,7 +56,9 @@ Google APIs Client Libraries, in [Client Libraries Explained][explained].
     API from your local workstation.
 
 [projects]: https://console.cloud.google.com/project
+{{#unless suppress_billing}}
 [billing]: https://support.google.com/cloud/answer/6293499#enable-billing
+{{/unless}}
 [enable_api]: https://console.cloud.google.com/flows/enableapi?apiid={{api_id}}
 [auth]: https://cloud.google.com/docs/authentication/getting-started
 
@@ -76,12 +80,15 @@ Google APIs Client Libraries, in [Client Libraries Explained][explained].
 Samples are in the [`samples/`](https://github.com{{../repoPath}}/blob/master/samples) directory. The samples' `README.md`
 has instructions for running the samples.
 
-| Sample                      | Documentation                      | Source Code                       |
-| --------------------------- | ---------------------------------- | --------------------------------- |
+| Sample                      | Source Code                       |
+| --------------------------- | --------------------------------- |
 {{#each samples}}
-| {{name}} | [documentation]({{docs_link}}) | [source code](https://github.com{{../repoPath}}/blob/master/samples/{{file}}) |
+| {{name}} | [source code](https://github.com{{../repoPath}}/blob/master/samples/{{file}}) |
 {{/each}}
 {{/if}}
+
+The [{{short_name}} {{display}} Client API Reference][client-docs] documentation
+also contains samples.
 
 ## Versioning
 

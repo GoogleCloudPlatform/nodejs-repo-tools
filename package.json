@@ -1,6 +1,6 @@
 {
   "name": "@google-cloud/nodejs-repo-tools",
-  "version": "2.0.4",
+  "version": "2.0.7",
   "description": "Tools used to maintain and test Node.js repositories in the GoogleCloudPlaftorm organization.",
   "author": "Google Inc.",
   "license": "Apache-2.0",
@@ -89,7 +89,7 @@
     "lodash": "4.17.4",
     "nyc": "11.2.1",
     "proxyquire": "1.8.0",
-    "sinon": "3.3.0",
+    "sinon": "4.0.0",
     "string": "3.3.3",
     "supertest": "3.0.0",
     "yargs": "9.0.1",
