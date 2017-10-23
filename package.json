@@ -92,7 +92,7 @@
     "sinon": "4.0.1",
     "string": "3.3.3",
     "supertest": "3.0.0",
-    "yargs": "9.0.1",
+    "yargs": "10.0.3",
     "yargs-parser": "8.0.0"
   },
   "devDependencies": {
