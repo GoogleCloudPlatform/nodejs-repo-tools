@@ -83,6 +83,12 @@ exports.builder = yargs => {
       requiresArg: true,
       type: 'number',
     },
+    yaml: {
+      description: `${'Default:'.bold} ${'app.yaml'
+        .yellow}. Specify the base yaml file to use when deploying.`,
+      requiresArg: true,
+      type: 'string',
+    },
   });
 };
 
@@ -208,7 +214,7 @@ exports.handler = opts => {
             // Give app time to start
             setTimeout(() => {
               // Test versioned url of "default" module
-              let demoUrl = utils.getUrl(opts.version, opts.project);
+              let demoUrl = utils.getUrl(opts);
 
               // Test that app is running successfully
               utils.testRequest(demoUrl, opts).then(
