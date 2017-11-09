@@ -87,7 +87,7 @@ exports.builder = yargs => {
       description: `${'Default:'.bold} ${'app.yaml'
         .yellow}. Specify the base yaml file to use when deploying.`,
       requiresArg: true,
-      type: 'number',
+      type: 'string',
     },
   });
 };
