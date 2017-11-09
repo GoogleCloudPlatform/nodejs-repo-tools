@@ -27,8 +27,8 @@ const utils = (exports.utils = require('./utils'));
 exports.buildPacks = require('./build_packs');
 
 exports.getRequest = config => {
-  if (process.env.E2E_URL) {
-    return supertest(E2E_URL);
+  if (process.env.TEST_URL) {
+    return supertest(TEST_URL);
   }
   if (process.env.E2E_TESTS) {
     return supertest(utils.getUrl(config));
