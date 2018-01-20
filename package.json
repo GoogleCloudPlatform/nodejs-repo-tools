@@ -92,7 +92,7 @@
     "string": "3.3.3",
     "supertest": "3.0.0",
     "yargs": "10.0.3",
-    "yargs-parser": "8.0.0"
+    "yargs-parser": "8.1.0"
   },
   "devDependencies": {
     "babel-cli": "6.26.0",
