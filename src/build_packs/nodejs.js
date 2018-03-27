@@ -15,9 +15,13 @@
 
 'use strict';
 
+require('colors');
 const _ = require('lodash');
+const extend = require('extend');
 const fs = require('fs-extra');
 const path = require('path');
+const semver = require('semver');
+const utils = require('../utils');
 
 const BuildPack = require('./build_pack');
 
@@ -206,5 +210,115 @@ module.exports = class NodejsBuildPack extends BuildPack {
 
   getLibInstallCmd(opts) {
     return `npm install --save ${opts.libPkgName}`;
+  }
+
+  bump(opts) {
+    if (this.config.global.dryRun) {
+      utils.logger.log('bump', 'Beginning dry run.'.cyan);
+    }
+
+    let semverLevel = opts['_'][1];
+    if (semverLevel === undefined) {
+      throw new Error('Parameter is required: major|minor|patch');
+    }
+    if (!['major', 'minor', 'patch'].includes(semverLevel)) {
+      throw new Error(
+        `Bad parameter ${semverLevel}, must be one of: major|minor|patch`
+      );
+    }
+
+    this.expandConfig(opts);
+
+    let oldVersion = this.config.pkgjson.version;
+    let name = this.config.pkgjson.name;
+    let newVersion = semver.inc(oldVersion, semverLevel);
+
+    utils.logger.log(
+      'bump',
+      `Version will be bumped from ${oldVersion.yellow} to ${
+        newVersion.yellow
+      }.`
+    );
+
+    let samplesPackageJson;
+    let samplesPackageJsonPath = path.join(
+      this.config.global.localPath,
+      'samples',
+      'package.json'
+    );
+    if (fs.existsSync(samplesPackageJsonPath)) {
+      try {
+        samplesPackageJson = JSON.parse(
+          fs.readFileSync(samplesPackageJsonPath)
+        );
+      } catch (err) {
+        throw new Error(
+          `Cannot parse samples package.json located at ${samplesPackageJsonPath}: ${err.toString()}`
+        );
+      }
+    }
+
+    utils.logger.log(
+      'bump',
+      `Version in ${'package.json'.yellow} will be set to ${newVersion.yellow}.`
+    );
+    if (samplesPackageJson !== undefined) {
+      let dependency = `'${name}': '${newVersion}'`;
+      utils.logger.log(
+        'bump',
+        `${'samples/package.json'.yellow} will depend on ${dependency.yellow}.`
+      );
+    }
+
+    if (opts.dryRun) {
+      utils.logger.log('bump', 'Dry run complete.'.cyan);
+      return;
+    }
+
+    let newPackageJson = extend(true, {}, this.config.pkgjson);
+    newPackageJson['version'] = newVersion;
+    let packageJsonPath = path.join(opts.localPath, 'package.json');
+
+    try {
+      fs.writeFileSync(
+        packageJsonPath,
+        JSON.stringify(newPackageJson, null, '  ') + '\n'
+      );
+    } catch (err) {
+      throw new Error(`Cannot write ${packageJsonPath}: ${err.toString()}`);
+    }
+
+    if (samplesPackageJson !== undefined) {
+      if (samplesPackageJson['dependencies'] === undefined) {
+        samplesPackageJson['dependencies'] = {};
+      }
+      samplesPackageJson['dependencies'][name] = newVersion;
+      try {
+        fs.writeFileSync(
+          samplesPackageJsonPath,
+          JSON.stringify(samplesPackageJson, null, '  ') + '\n'
+        );
+      } catch (err) {
+        throw new Error(
+          `Cannot write ${samplesPackageJsonPath}: ${err.toString()}`
+        );
+      }
+    }
+    let message = `Files updated. Please regenerate package lock files and commit them:
+      ${'rm -f package-lock.json && npm install && npm link'.yellow}
+      ${'git add package.json package-lock.json'.yellow}`;
+    if (samplesPackageJson !== undefined) {
+      message += `
+      ${
+        'cd samples && rm -f package-lock.json && npm link ../ && npm install && cd ..'
+          .yellow
+      }
+      ${'git add samples/package.json samples/package-lock.json'.yellow}`;
+    }
+    message += `
+      ${'git commit -m "bump version to'.yellow} ${newVersion.yellow}${
+      '"'.yellow
+    }`;
+    utils.logger.log('bump', message);
   }
 };
