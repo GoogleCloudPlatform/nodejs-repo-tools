@@ -41,6 +41,6 @@ exports.handler = opts => {
   } catch (err) {
     utils.logger.error(CLI_CMD, err.toString());
     // eslint-disable-next-line no-process-exit
-    process.exit(code || 1);
+    process.exit(1);
   }
 };
