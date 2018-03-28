@@ -222,7 +222,7 @@ module.exports = class NodejsBuildPack extends BuildPack {
     if (semverLevel === undefined) {
       throw new Error('Parameter is required: major|minor|patch');
     }
-    if (!['major', 'minor', 'patch'].includes(semverLevel)) {
+    if (!semverLevel.match(/^major|minor|patch$/)) {
       throw new Error(
         `Bad parameter ${semverLevel}, must be one of: major|minor|patch`
       );
