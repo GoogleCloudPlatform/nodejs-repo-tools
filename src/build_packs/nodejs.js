@@ -17,7 +17,6 @@
 
 require('colors');
 const _ = require('lodash');
-const extend = require('extend');
 const fs = require('fs-extra');
 const path = require('path');
 const semver = require('semver');
@@ -213,7 +212,9 @@ module.exports = class NodejsBuildPack extends BuildPack {
   }
 
   bump(opts) {
-    if (this.config.global.dryRun) {
+    this.expandConfig(opts);
+
+    if (opts.dryRun) {
       utils.logger.log('bump', 'Beginning dry run.'.cyan);
     }
 
@@ -226,8 +227,6 @@ module.exports = class NodejsBuildPack extends BuildPack {
         `Bad parameter ${semverLevel}, must be one of: major|minor|patch`
       );
     }
-
-    this.expandConfig(opts);
 
     let oldVersion = this.config.pkgjson.version;
     let name = this.config.pkgjson.name;
@@ -275,14 +274,13 @@ module.exports = class NodejsBuildPack extends BuildPack {
       return;
     }
 
-    let newPackageJson = extend(true, {}, this.config.pkgjson);
-    newPackageJson['version'] = newVersion;
+    this.config.pkgjson['version'] = newVersion;
     let packageJsonPath = path.join(opts.localPath, 'package.json');
 
     try {
       fs.writeFileSync(
         packageJsonPath,
-        JSON.stringify(newPackageJson, null, '  ') + '\n'
+        JSON.stringify(this.config.pkgjson, null, '  ') + '\n'
       );
     } catch (err) {
       throw new Error(`Cannot write ${packageJsonPath}: ${err.toString()}`);
