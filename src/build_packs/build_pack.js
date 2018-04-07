@@ -226,8 +226,4 @@ module.exports = class BuildPack {
     }
     return file;
   }
-
-  bump() {
-    throw new Error('bump() must be implemented by a subclass!');
-  }
 };

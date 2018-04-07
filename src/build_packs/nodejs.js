@@ -15,7 +15,6 @@
 
 'use strict';
 
-require('colors');
 const _ = require('lodash');
 const fs = require('fs-extra');
 const path = require('path');
