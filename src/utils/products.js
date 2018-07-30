@@ -231,6 +231,14 @@ const products = [
     `iam.googleapis.com`
   ),
   new Product(
+    `iot`,
+    `Cloud Internet of Things`,
+    `Cloud IoT`,
+    `${BASE}/iot/docs`,
+    `[Google Cloud Internet of Things (IoT) Core]({{docs_url}}) is a fully managed service for securely connecting and managing IoT devices, from a few to millions. Ingest data from connected devices and build rich applications that integrate with the other big data services of Google Cloud Platform`,
+    `iot.googleapis.com`
+  ),
+  new Product(
     `functions`,
     `Google Cloud Functions`,
     `Cloud Functions`,
