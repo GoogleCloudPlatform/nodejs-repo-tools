@@ -22,7 +22,6 @@ const NodejsBuildPack = require('../build_packs/nodejs');
 const buildPack = buildPacks.getBuildPack();
 
 module.exports = require('yargs')
-  .demand(1)
   .commandDir('commands', {
     visit(command) {
       if (
