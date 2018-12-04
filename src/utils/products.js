@@ -55,6 +55,14 @@ const products = [
     `appengine.googleapis.com`
   ),
   new Product(
+    `asset`,
+    `Google Cloud Asset Inventory`,
+    `Cloud Asset`,
+    `${BASE}/resource-manager/docs/cloud-asset-inventory/overview`,
+    `[Cloud Asset Inventory]({{docs_url}}) is a storage service that keeps a five week history of Google Cloud Platform (GCP) asset metadata. It allows you to export all asset metadata at a certain timestamp or timeframe.`,
+    `cloudasset.googleapis.com`,
+  ),
+  new Product(
     `automl`,
     `Google Cloud AutoML`,
     `Cloud AutoML`,
