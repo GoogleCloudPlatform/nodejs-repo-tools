@@ -1,7 +1,7 @@
 {
   "name": "@google-cloud/nodejs-repo-tools",
   "description": "Tools used to maintain and test Node.js repositories in the GoogleCloudPlaftorm organization.",
-  "version": "2.3.6",
+  "version": "3.1.0",
   "license": "Apache-2.0",
   "author": "Google Inc.",
   "engines": {
@@ -32,17 +32,6 @@
       "./cjs/cli/commands/**/*.js"
     ]
   },
-  "semistandard": {
-    "globals": [
-      "before",
-      "describe",
-      "it"
-    ],
-    "ignore": [
-      "test/samples/nodejs/snippet/lint_error.js",
-      "cjs/**/*.js"
-    ]
-  },
   "nyc": {
     "include": [
       "cjs/**/*.js"
@@ -60,21 +49,12 @@
       ]
     ]
   },
-  "contributors": [
-    "Ace Nassri <anassri@google.com>",
-    "Alexander Fenster <github@fenster.name>",
-    "Jason Dobry <jason.dobry@gmail.com>",
-    "Jason Dobry <jmdobry@users.noreply.github.com>",
-    "Luke Sneeringer <luke@sneeringer.com>",
-    "Stephen <stephenplusplus@users.noreply.github.com>",
-    "greenkeeper[bot] <greenkeeper[bot]@users.noreply.github.com>"
-  ],
   "scripts": {
     "clean": "node ./scripts/clean",
     "build": "npm run clean && babel src --out-dir cjs",
-    "generate-scaffolding": "node ./bin/tools generate coc contributors license pkgjson",
-    "lint": "npm run build && node ./bin/tools lint --cmd eslint -- src/ test/",
-    "prettier": "npm run build && node ./bin/tools exec -- prettier --write 'src/{,**/,**/**/,**/**/**/}*.js' 'test/{,**/,**/**/,**/**/**/,**/**/**/**/,**/**/**/**/**/}*.js'",
+    "generate-scaffolding": "node ./bin/tools generate coc license pkgjson",
+    "lint": "npm run build && eslint src/ test/",
+    "fix": "npm run build && eslint --fix '**/*.js'",
     "prepublishOnly": "npm run lint",
     "release": "npm run prepublishOnly && node ./scripts/release",
     "pretest": "npm run prepublishOnly",
@@ -84,28 +64,27 @@
   "dependencies": {
     "@sindresorhus/slugify": "^0.6.0",
     "ava": "0.25.0",
-    "colors": "1.1.2",
-    "fs-extra": "^6.0.0",
+    "colors": "1.3.2",
+    "fs-extra": "^7.0.1",
     "got": "^9.3.0",
-    "handlebars": "4.0.11",
+    "handlebars": "4.0.12",
     "lodash": "^4.17.11",
-    "nyc": "11.7.2",
+    "nyc": "13.1.0",
     "proxyquire": "^2.0.0",
-    "semistandard": "13.0.0",
     "semver": "^5.5.0",
-    "sinon": "6.0.1",
+    "sinon": "7.1.1",
     "supertest": "^3.2.0",
     "yargs": "^12.0.1",
-    "yargs-parser": "11.0.0"
+    "yargs-parser": "^11.1.0"
   },
   "devDependencies": {
     "babel-cli": "6.26.0",
-    "babel-preset-env": "1.6.1",
+    "babel-preset-env": "1.7.0",
     "codecov": "^3.1.0",
-    "eslint": "^4.18.2",
-    "eslint-config-prettier": "^2.10.0",
-    "eslint-plugin-node": "6.0.1",
+    "eslint": "^5.8.0",
+    "eslint-config-prettier": "^3.1.0",
+    "eslint-plugin-node": "8.0.0",
     "eslint-plugin-prettier": "^3.0.0",
-    "prettier": "^1.11.0"
+    "prettier": "^1.15.1"
   }
 }

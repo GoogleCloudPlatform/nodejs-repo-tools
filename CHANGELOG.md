@@ -1,3 +1,14 @@
+##### 3.1.0 - 03 December 2018
+
+- fix: fix: update badges on default readme (#175)
+- fix: update eslint and jsdoc templates (#174)
+- fix: remove contributors code (#173)
+
+##### 3.0.0 - 09 November 2018
+
+###### Breaking changes
+- Removed the `lint` command and dependency on `semistandard`
+
 ##### 2.3.6 - 07 November 2018
 
 ###### Backwards compatible changes
